@@ -1,0 +1,39 @@
+# dsh-listen bundle: registers the host plugin row.
+#
+# The row's config is the whole plugin surface. Every field is optional:
+#   apiPath          loopback HTTP prefix the page talks to (default /dsh-listen-api)
+#   maxSeconds       longest single recording, in seconds (default 120)
+#   defaultGain      software input gain applied before the WAV is written (default 1)
+#   silenceMs        default trailing-silence window for listen_hear (default 900;
+#                    0 turns the automatic stop off)
+#   silenceThreshold default silence floor in dBFS (default -45)
+#   pollWaitMs       how long one page poll is held open while idle (default 20000)
+#   resultTimeoutMs  how long a tool waits for the page to answer (default 20000)
+#   maxAudioBytes    largest recording the page may send back (default 33554432)
+#
+#   asr              mount the「服务」tab's host half: the speech-to-text
+#                    (listen_config / listen_transcribe + <apiPath>/service routes)
+#                    (default true)
+#
+#   The WebSocket relay (PCM in, HTTP transcription out):
+#   wsPath           upgrade route on the DSH port (default <apiPath>/ws)
+#   wsHost           bind address of the standalone listener (default 127.0.0.1)
+#   wsPort           standalone listener port; the page remembers what a person chose
+#                    (default 8766)
+#   wsAutoStart      start that listener with the plugin (default true)
+#   wsMaxClients     concurrent WS producers (default 4)
+#   maxPcmBytes      largest single stream, in bytes (default 33554432)
+#   pcmIdleMs        close a producer that stops sending without saying `end`
+#                    (default 30000)
+#
+# Where the page streams its PCM is a saved setting, not a row field:
+#   wsUrl + streamWs in <home>/.dsh/dsh-listen/config.json (Settings → 输入设备)
+- insert:
+    - id: listen
+      name: 'dsh-listen'
+      config:
+        defaultGain: 1
+        silenceMs: 900
+        silenceThreshold: -45
+        wsPort: 8766
+        wsAutoStart: true

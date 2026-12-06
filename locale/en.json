@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Audio input",
+    "description": "Lets an agent listen on this computer: record the microphone of the open DSH page, watch the input level, and turn speech into text. While recording, the captured 16 kHz mono PCM can also be streamed to a WebSocket service; the plugin runs its own WS listener on a chosen port, wraps what it receives in a WAV and forwards it to the HTTP speech-to-text backend. Settings has two tabs: Input device (microphone picker, live level, test recording, the audio-to-text WebSocket address) and Service (speech to text — an OpenAI-compatible endpoint or whisper.cpp — the local WS listener port, and a test transcription). The agent gets the tools listen_devices, listen_select_device, listen_level, listen_record, listen_hear, listen_transcribe, listen_stop, listen_status, listen_ws and listen_config. Capture happens in the open DSH web page, which must stay open, and the first recording needs microphone permission granted in that page.",
+    "detail": "docs/DETAIL.md"
+  }
+}

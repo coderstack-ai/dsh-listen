@@ -1,0 +1,53 @@
+{
+  "name": "dsh-listen",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Let an agent listen on this computer: capture the microphone of the open DSH page, save WAV recordings, watch the input level, and turn speech into text through a speech-to-text service. / 让 agent 听见这台电脑：用打开网页的麦克风录音、看输入电平、把语音转成文字。",
+  "type": "module",
+  "main": "lib/index.mjs",
+  "exports": {
+    ".": "./lib/index.mjs",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/",
+    "docs/",
+    "locale/*.json",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "dsh",
+    "audio",
+    "microphone",
+    "input",
+    "record",
+    "wav",
+    "speech-to-text",
+    "asr",
+    "whisper",
+    "tool"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  }
+}

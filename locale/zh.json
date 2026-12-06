@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "音频输入",
+    "description": "让 agent 听见这台电脑：用打开网页的麦克风录音、看输入电平、把语音转成文字；采集时还能把 16 kHz 单声道 PCM 实时推给 WebSocket 服务，本地也有一个 WS 监听端口，把收到的 PCM 封成 WAV 转给 HTTP 识别后端。设置分两个标签：「输入设备」选麦克风、看电平、试录、填音频转文本 WS 地址；「服务」选语音识别服务（OpenAI 兼容接口或 whisper.cpp）、配本地 WS 监听端口、试转写。agent 可用 listen_devices、listen_select_device、listen_level、listen_record、listen_hear、listen_transcribe、listen_stop、listen_status、listen_ws、listen_config 十个工具。录音在打开的网页里采集，页面需保持打开，第一次使用要在页面里允许麦克风。",
+    "detail": "docs/DETAIL.md"
+  }
+}

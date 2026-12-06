@@ -1,0 +1,4 @@
+# Test artefacts (screenshots, temporary captures)
+.probe/*.png
+
+node_modules/
